@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Communication & Social – Chat UI</title>
+
+<style>
+/* =====================
+   GLOBAL + THEME
+===================== */
+:root{
+  --bg:#05070f;
+  --panel:#ffffff;
+  --accent:#2563eb;
+  --muted:#6b7280;
+}
+
+*{
+  box-sizing:border-box;
+  font-family:Inter,system-ui,Segoe UI,Roboto,Arial;
+}
+
+html,body{
+  height:100%;
+  margin:0;
+}
+
+body{
+  background:var(--bg);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* =====================
+   MAIN CARD
+===================== */
+.wrapper{
+  width:980px;
+  height:560px;
+  background:var(--panel);
+  border-radius:22px;
+  box-shadow:0 40px 80px rgba(0,0,0,0.45);
+  display:flex;
+  overflow:hidden;
+}
+
+/* =====================
+   LEFT CONTACT PANEL
+===================== */
+.left{
+  width:300px;
+  background:linear-gradient(180deg,#eaf2ff,#f8fbff);
+  padding:24px;
+}
+
+.brand{
+  font-weight:700;
+  margin-bottom:20px;
+}
+
+.contact{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:12px;
+  border-radius:14px;
+  cursor:pointer;
+  margin-bottom:8px;
+}
+
+.contact.active{
+  background:#ffffff;
+  box-shadow:0 10px 20px rgba(0,0,0,0.08);
+}
+
+.avatar{
+  width:42px;
+  height:42px;
+  border-radius:50%;
+}
+
+.contact small{
+  color:#64748b;
+}
+
+/* =====================
+   CHAT AREA
+===================== */
+.chat{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  background:#ffffff;
+}
+
+/* HEADER */
+.header{
+  padding:20px 24px;
+  border-bottom:1px solid #e5e7eb;
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.header span{
+  font-size:13px;
+  color:#22c55e;
+}
+
+/* MESSAGES */
+.messages{
+  flex:1;
+  padding:24px;
+  background:#f9fafb;
+  overflow:auto;
+}
+
+.msg{
+  max-width:62%;
+  padding:14px 18px;
+  margin-bottom:16px;
+  border-radius:18px;
+  font-size:14px;
+  line-height:1.5;
+}
+
+.left-msg{
+  background:#ffffff;
+  border:1px solid #e5e7eb;
+}
+
+.right-msg{
+  margin-left:auto;
+  background:var(--accent);
+  color:#ffffff;
+}
+
+/* INPUT */
+.input{
+  padding:18px 24px;
+  border-top:1px solid #e5e7eb;
+  display:flex;
+  gap:10px;
+}
+
+.input input{
+  flex:1;
+  padding:12px 16px;
+  border-radius:12px;
+  border:1px solid #e5e7eb;
+  outline:none;
+}
+
+.input button{
+  padding:12px 20px;
+  border-radius:12px;
+  border:none;
+  background:var(--accent);
+  color:#fff;
+  font-weight:600;
+  cursor:pointer;
+}
+
+/* =====================
+   MOBILE
+===================== */
+@media(max-width:720px){
+  .wrapper{
+    width:100%;
+    height:92vh;
+    border-radius:16px;
+  }
+  .left{
+    display:none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+  <!-- CONTACT LIST -->
+  <div class="left">
+    <div class="brand">Communication & Social</div>
+
+    <div class="contact active" onclick="loadChat('emma',this)">
+      <img class="avatar" src="https://i.pravatar.cc/100?img=32">
+      <div>
+        <strong>Emma Brown</strong><br>
+        <small>Product Manager</small>
+      </div>
+    </div>
+
+    <div class="contact" onclick="loadChat('daniel',this)">
+      <img class="avatar" src="https://i.pravatar.cc/100?img=56">
+      <div>
+        <strong>Daniel Lee</strong><br>
+        <small>Frontend Developer</small>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHAT -->
+  <div class="chat">
+    <div class="header">
+      <img class="avatar" id="chatAvatar">
+      <div>
+        <strong id="chatName"></strong><br>
+        <span id="chatStatus"></span>
+      </div>
+    </div>
+
+    <div class="messages" id="messages"></div>
+
+    <div class="input">
+      <input placeholder="Type a message..." />
+      <button>Send</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const chats = {
+  emma:{
+    name:"Emma Brown",
+    avatar:"https://i.pravatar.cc/100?img=32",
+    status:"Online",
+    msgs:[
+      {side:"left-msg",text:"Hi, could you please confirm the status of the latest build?"},
+      {side:"right-msg",text:"Yes, the final review is in progress."},
+      {side:"left-msg",text:"Great. Please ensure it is ready before the client review."},
+      {side:"right-msg",text:"Understood. I will update you shortly."}
+    ]
+  },
+  daniel:{
+    name:"Daniel Lee",
+    avatar:"https://i.pravatar.cc/100?img=56",
+    status:"Available",
+    msgs:[
+      {side:"left-msg",text:"I’ve completed the UI improvements discussed yesterday."},
+      {side:"right-msg",text:"That’s great. The interface looks much cleaner now."},
+      {side:"left-msg",text:"Let me know if any additional refinements are required."}
+    ]
+  }
+};
+
+function loadChat(user,el){
+  document.querySelectorAll(".contact").forEach(c=>c.classList.remove("active"));
+  el.classList.add("active");
+
+  const chat=chats[user];
+  chatAvatar.src=chat.avatar;
+  chatName.textContent=chat.name;
+  chatStatus.textContent=chat.status;
+
+  messages.innerHTML="";
+  chat.msgs.forEach(m=>{
+    const div=document.createElement("div");
+    div.className="msg "+m.side;
+    div.textContent=m.text;
+    messages.appendChild(div);
+  });
+}
+
+loadChat("emma",document.querySelector(".contact.active"));
+</script>
+
+</body>
+</html>
